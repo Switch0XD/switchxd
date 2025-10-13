@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 const navLinks = [
@@ -119,6 +119,22 @@ const achievements = [
 ]
 
 function App() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof window === 'undefined') return 'dark'
+    const stored = window.localStorage.getItem('switchxd-theme')
+    if (stored === 'dark' || stored === 'light') {
+      if (typeof document !== 'undefined') {
+        document.documentElement.dataset.theme = stored
+      }
+      return stored
+    }
+    const resolved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+    if (typeof document !== 'undefined') {
+      document.documentElement.dataset.theme = resolved
+    }
+    return resolved
+  })
+
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>('[data-animate]')
 
@@ -143,6 +159,21 @@ function App() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    if (typeof document === 'undefined') return
+    document.documentElement.dataset.theme = theme
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('switchxd-theme', theme)
+    }
+  }, [theme])
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  }
+
+  const themeLabel = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+  const themeIcon = theme === 'dark' ? '🌞' : '🌙'
+
   return (
     <div className="page">
       <div className="ambient ambient--one" aria-hidden="true" />
@@ -150,8 +181,8 @@ function App() {
 
       <header className="hero" id="home">
         <nav className="nav" aria-label="Primary navigation">
-          <a className="nav__brand" href="#home">
-            Kuldeep Singh
+          <a className="nav__brand" href="#home" aria-label="SwitchXD Home">
+            <img src="/logo.svg" alt="" />
           </a>
           <div className="nav__links">
             {navLinks.map((link) => (
@@ -160,18 +191,30 @@ function App() {
               </a>
             ))}
           </div>
-          <a
-            className="nav__cta"
-            href="/Kuldeep_Singh_Resume.pdf"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Download Résumé
-          </a>
+          <div className="nav__actions">
+            <button
+              type="button"
+              className="nav__theme"
+              onClick={toggleTheme}
+              aria-label={themeLabel}
+              title={themeLabel}
+            >
+              <span aria-hidden="true">{themeIcon}</span>
+            </button>
+            <a
+              className="nav__cta"
+              href="/Kuldeep_Singh_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Download Résumé
+            </a>
+          </div>
         </nav>
 
         <div className="hero__layout">
           <div className="hero__copy" data-animate>
+            <p className="hero__name">Kuldeep Singh</p>
             <span className="hero__label">
               Full-Stack Developer · Cloud Native · FHIR Compliance
             </span>

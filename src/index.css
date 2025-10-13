@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --background: #050912;
+  --surface: #10182b;
+  --foreground: #e6edf7;
+  --primary: #5a7bff;
+  --accent: #8b5cff;
+  font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 3% 8%, rgba(90, 123, 255, 0.28), transparent 32%),
+    radial-gradient(circle at 90% 20%, rgba(139, 92, 255, 0.24), transparent 35%),
+    linear-gradient(180deg, #050912 0%, #060b16 40%, #02040a 100%);
+  color: var(--foreground);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('data:image/svg+xml,%3Csvg width="160" height="160" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cpath d="M0 0h320v320H0z"/%3E%3Cpath d="M159 0h2v320h-2zM0 159h320v2H0z" opacity=".04" fill="%23B2BEFF"/%3E%3Ccircle fill="%23FFFFFF" opacity=".03" cx="30" cy="84" r="4"/%3E%3Ccircle fill="%23FFFFFF" opacity=".05" cx="280" cy="240" r="3"/%3E%3C/g%3E%3C/svg%3E');
+  background-size: 24rem;
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: -3;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}

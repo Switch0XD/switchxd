@@ -11,6 +11,31 @@ const navLinks = [
 
 const experiences = [
   {
+    company: 'Freelance · Remote',
+    title: 'Forward Deployed Engineer (Voice AI)',
+    period: 'Oct 2026 – Present',
+    summary:
+      'Embedded with customers to turn requirements into working AI systems: voice agents, RAG assistants, CRM integrations and outbound sales automation.',
+    bullets: [
+      'Build and ship voice AI agents on open-source platforms such as Dograh, in Python with PostgreSQL and RAG-based knowledge retrieval.',
+      'Built the guardrails that keep voice agents safe at scale: per-agent call-length limits, daily and monthly call-minute limits, and an auto-pause when calls start failing.',
+      'Made call results reliable: idempotent webhook inbox, a reconcile job for lost results, and provider errors surfaced on every failed call.',
+      'Deliver CRM integrations, AI assistants and full-stack apps with AI features, hosted on AWS and Linux, working directly with clients from requirements to production.',
+    ],
+  },
+  {
+    company: 'IITI Drishti CPS Foundation',
+    title: 'Junior Full-Stack Developer',
+    period: 'Dec 2025 – Jul 2026',
+    summary:
+      'Worked on a digital twin platform for human health modeling, with healthcare data validation and exchange workflows.',
+    bullets: [
+      'Designed database schemas and API payload contracts for reliable transfer and storage of standardized healthcare data.',
+      'Implemented an HL7 FHIR R4 interoperability layer and integrated the ABHA identity framework for patient-data linkage.',
+      'Supported on-site deployment validation at AIIMS Delhi, coordinating with clinical and engineering teams.',
+    ],
+  },
+  {
     company: 'Varpas Concepts Pvt. Ltd.',
     title: 'Full-Stack Developer',
     period: 'Dec 2024 – Sept 2025',
@@ -40,25 +65,26 @@ const experiences = [
 
 const projects = [
   {
-    name: 'Clinical Command Center',
-    status: 'Upcoming',
+    name: 'AI Outbound Voice Platform',
+    status: 'Production · private repo',
     description:
-      'Realtime dashboard for biomedical stockrooms, surfacing burn-rate predictions, smart reorder triggers, and audit trails.',
-    tags: ['Next.js', 'tRPC', 'GCP', 'Realtime'],
+      'Multi-tenant platform where AI voice agents call leads and email sequences follow up. I built the call, campaign and compliance side: agent settings, call limits, auto-pause rules, a reliable webhook inbox with reconciliation, and per-tenant Postgres isolation with audit logging.',
+    tags: ['Python', 'PostgreSQL', 'Redis', 'Dograh', 'Row-level security'],
   },
   {
-    name: 'Ops Intelligence Mesh',
-    status: 'In Discovery',
+    name: 'AI Assistant Platform',
+    status: 'Production · private repo',
     description:
-      'Composable API layer to unify attendance, payroll, and compliance data with role-aware access policies.',
-    tags: ['TypeScript', 'Node.js', 'GraphQL', 'OAuth 2.0'],
+      'Platform for business AI assistants with LangGraph.js agents, an onboarding wizard and an embeddable chat widget. I built the onboarding flow and the chat widget.',
+    tags: ['TypeScript', 'Next.js', 'LangGraph.js', 'RAG'],
   },
   {
-    name: 'Zero-Downtime Deploy Kit',
-    status: 'Concept',
+    name: 'FHIR Demo',
+    status: 'Open source',
     description:
-      'Opinionated CI/CD starter for healthcare SaaS teams featuring canary deploys, audit logging, and security baselines.',
-    tags: ['GitHub Actions', 'Docker', 'IaC'],
+      'Small public HL7 FHIR R4 demo showing patient data exchange over a REST API, from my healthcare interoperability work.',
+    tags: ['HL7 FHIR', 'Node.js', 'TypeScript', 'REST'],
+    href: 'https://github.com/Switch0XD/fhir-demo',
   },
 ]
 
@@ -80,7 +106,7 @@ const research = [
 const skills = [
   {
     category: 'Languages',
-    items: ['JavaScript', 'TypeScript', 'Java'],
+    items: ['TypeScript', 'JavaScript', 'Python'],
   },
   {
     category: 'Frontend',
@@ -88,15 +114,19 @@ const skills = [
   },
   {
     category: 'Backend',
-    items: ['Node.js', 'Express'],
+    items: ['Node.js', 'Express', 'REST APIs'],
   },
   {
     category: 'Data & Cloud',
-    items: ['MongoDB', 'SQL', 'Firebase', 'GCP', 'App Engine'],
+    items: ['PostgreSQL', 'MongoDB', 'Redis', 'AWS', 'GCP', 'Firebase'],
+  },
+  {
+    category: 'AI',
+    items: ['LLM agents', 'LangGraph.js', 'RAG', 'Voice AI (Dograh)', 'Claude Code', 'Codex'],
   },
   {
     category: 'DevOps',
-    items: ['GitHub Actions', 'Docker'],
+    items: ['Linux', 'GitHub Actions', 'Docker'],
   },
   {
     category: 'Protocols',
@@ -216,14 +246,15 @@ function App() {
           <div className="hero__copy" data-animate>
             <p className="hero__name">Kuldeep Singh</p>
             <span className="hero__label">
-              Full-Stack Developer · Cloud Native · FHIR Compliance
+              Forward Deployed Engineer · Voice AI · RAG · Full-Stack
             </span>
             <h1 className="hero__title">
-              Designing medical-grade digital experiences that delight teams and satisfy regulators.
+              I turn customer requirements into AI systems that run in production.
             </h1>
             <p className="hero__subtitle">
-              I specialize in building resilient, data-intense products for healthcare and operations teams —
-              from HL7 compliant APIs to cloud-native dashboards and automation loops.
+              I work embedded with customers to build and ship voice agents, RAG assistants, CRM integrations and
+              outbound sales automation, with the guardrails that keep them reliable. Node.js, TypeScript, Python,
+              PostgreSQL and AWS.
             </p>
             <div className="hero__actions">
               <a
@@ -238,21 +269,21 @@ function App() {
                 Hire me
               </a>
               <a className="button button--ghost" href="#projects">
-                See upcoming builds
+                See my work
               </a>
             </div>
             <dl className="hero__stats">
               <div>
-                <dt>Stack coverage</dt>
-                <dd>Frontend · Backend · DevOps</dd>
+                <dt>Now</dt>
+                <dd>Freelance forward deployed engineer</dd>
               </div>
               <div>
-                <dt>Cloud savings</dt>
-                <dd>25% GCP cost reduction</dd>
+                <dt>Focus</dt>
+                <dd>Voice AI · RAG · agents</dd>
               </div>
               <div>
-                <dt>Latency wins</dt>
-                <dd>~10 ms faster APIs</dd>
+                <dt>Availability</dt>
+                <dd>Immediate · remote or Pune</dd>
               </div>
             </dl>
           </div>
@@ -265,17 +296,17 @@ function App() {
             </div>
             <div className="hero__card-content">
               <p className="hero__card-title">
-                Currently designing inventory intelligence at Varpas Concepts.
+                Currently building voice AI and RAG systems as a freelance forward deployed engineer.
               </p>
               <p className="hero__card-text">
-                Focused on secure multi-tenant architectures, automation-first workflows, and delightful user
-                journeys for healthcare teams.
+                Multi-tenant architectures with Postgres isolation, reliable call and webhook pipelines, and
+                healthcare-grade data handling (HL7 FHIR).
               </p>
               <div className="hero__chips">
-                <span>Next.js</span>
-                <span>HL7 FHIR</span>
-                <span>GCP</span>
-                <span>CI/CD Automation</span>
+                <span>Voice AI</span>
+                <span>RAG</span>
+                <span>Node.js · Python</span>
+                <span>PostgreSQL · AWS</span>
               </div>
             </div>
           </aside>
@@ -286,18 +317,18 @@ function App() {
         <section id="about" className="section" data-animate>
           <div className="section__heading">
             <span className="eyebrow">About</span>
-            <h2>Engineering calm, compliant systems for teams that move fast.</h2>
+            <h2>Customers need AI that works inside their workflow, not another demo.</h2>
           </div>
           <div className="section__content section__content--grid">
             <p>
-              From healthcare platforms to workforce automation, I thrive at the intersection of product vision and
-              technical depth. I build experiences that surface critical signals, stay reliable under pressure, and
-              remain effortless for end-users.
+              As a forward deployed engineer I sit with the customer, learn how their calls, CRM and sales process
+              really work, then build and ship the AI system and keep it running. Before that I built full-stack
+              healthcare products on HL7 FHIR at three companies.
             </p>
             <ul className="checklist">
-              <li>Translate ambiguous requirements into production-ready architectures.</li>
-              <li>Design with a service mindset — observability, resilience, and guardrails included.</li>
-              <li>Prototype fast, iterate with data, and keep stakeholders in the loop.</li>
+              <li>Turn ambiguous customer requirements into working systems, end to end.</li>
+              <li>Build with guardrails: call limits, auto-pause, idempotent webhooks, audit logs.</li>
+              <li>Use Claude Code and Codex daily, and review every change myself.</li>
             </ul>
           </div>
         </section>
@@ -331,17 +362,25 @@ function App() {
         <section id="projects" className="section section--projects" data-animate>
           <div className="section__heading">
             <span className="eyebrow">Projects</span>
-            <h2>High-trust builds on the horizon</h2>
+            <h2>Things I have built</h2>
             <p className="section__lead">
-              These concepts are in motion — reach out if you want early access or have a mission-critical idea to
-              co-create.
+              Two are private company repositories, so I describe them at a high level and can walk you through
+              them live.
             </p>
           </div>
           <div className="cards">
             {projects.map((project) => (
               <article key={project.name} className="card">
                 <div className="card__status">{project.status}</div>
-                <h3>{project.name}</h3>
+                <h3>
+                  {project.href ? (
+                    <a href={project.href} target="_blank" rel="noreferrer">
+                      {project.name} ↗
+                    </a>
+                  ) : (
+                    project.name
+                  )}
+                </h3>
                 <p>{project.description}</p>
                 <div className="card__tags">
                   {project.tags.map((tag) => (
@@ -377,7 +416,7 @@ function App() {
         <section className="section" data-animate>
           <div className="section__heading">
             <span className="eyebrow">Toolkit</span>
-            <h2>Interdisciplinary skills that ship confidence</h2>
+            <h2>Tools I ship with</h2>
           </div>
           <div className="skills">
             {skills.map((group) => (
@@ -415,10 +454,10 @@ function App() {
       <footer id="contact" className="footer" data-animate>
         <div>
           <span className="eyebrow">Contact</span>
-          <h2>Let&apos;s build what your users can&apos;t live without.</h2>
+          <h2>Tell me the workflow you want automated.</h2>
           <p>
-            Schedule a discovery sprint, invite me to collaborate, or just say hey. I respond fast and deliver with
-            intention.
+            I am available now for forward deployed engineer, voice AI and full-stack roles or projects, remote or
+            Pune.
           </p>
         </div>
         <div className="footer__cta">
@@ -437,7 +476,7 @@ function App() {
             <a href="https://linkedin.com/in/switchxd/" target="_blank" rel="noreferrer">
               LinkedIn ↗
             </a>
-            <a href="https://github.com/switch0xd" target="_blank" rel="noreferrer">
+            <a href="https://github.com/Switch0XD" target="_blank" rel="noreferrer">
               GitHub ↗
             </a>
             <a href="/Kuldeep_Singh_Resume.pdf" target="_blank" rel="noreferrer">

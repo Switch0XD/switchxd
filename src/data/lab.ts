@@ -19,14 +19,6 @@ export const lab: Experiment[] = [
     hrefLabel: 'View on GitHub',
   },
   {
-    title: 'Stella, the portfolio voice guide',
-    status: 'deployed',
-    problem: 'Let a visitor ask about my work out loud instead of reading every page.',
-    approach:
-      'A voice agent on the Dograh platform, driven from a React panel. The page sends it only the current page and project as context.',
-    tech: ['Voice AI', 'Dograh', 'React', 'TypeScript'],
-  },
-  {
     title: 'Voice call guardrails',
     status: 'experimental',
     problem: 'Stop voice agents from running too long, failing quietly or losing results.',

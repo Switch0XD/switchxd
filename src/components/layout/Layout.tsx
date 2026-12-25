@@ -15,6 +15,9 @@ const categories: Record<string, string> = {
   '/contact': 'contact',
 }
 
+// Set to true to show the Talk to Stella voice button again.
+const SHOW_STELLA = false
+
 function stellaContext(pathname: string): StellaContext {
   const slug = pathname.startsWith('/work/') ? pathname.split('/')[2] : undefined
   const project = slug ? getProject(slug) : undefined
@@ -53,7 +56,7 @@ export function Layout() {
         <Outlet />
       </motion.main>
       <Footer />
-      <StellaVoiceAssistant context={stellaContext(pathname)} />
+      {SHOW_STELLA && <StellaVoiceAssistant context={stellaContext(pathname)} />}
     </>
   )
 }

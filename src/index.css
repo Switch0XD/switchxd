@@ -1,98 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
 
-:root {
-  color-scheme: dark;
-  --background: #050912;
-  --surface: #10182b;
-  --foreground: #e6edf7;
-  --primary: #5a7bff;
-  --accent: #8b5cff;
-  --page-gradient: radial-gradient(circle at 3% 8%, rgba(90, 123, 255, 0.28), transparent 32%),
-    radial-gradient(circle at 90% 20%, rgba(139, 92, 255, 0.24), transparent 35%),
-    linear-gradient(180deg, #050912 0%, #060b16 40%, #02040a 100%);
-  --noise-overlay: url('data:image/svg+xml,%3Csvg width="160" height="160" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cpath d="M0 0h320v320H0z"/%3E%3Cpath d="M159 0h2v320h-2zM0 159h320v2H0z" opacity=".04" fill="%23B2BEFF"/%3E%3Ccircle fill="%23FFFFFF" opacity=".03" cx="30" cy="84" r="4"/%3E%3Ccircle fill="%23FFFFFF" opacity=".05" cx="280" cy="240" r="3"/%3E%3C/g%3E%3C/svg%3E');
-  --ambient-one: radial-gradient(circle at 30% 30%, #4f8cff 0%, transparent 65%);
-  --ambient-two: radial-gradient(circle at 70% 70%, #8b5cff 0%, transparent 65%);
-  --orbit-base: #101621;
-  --orbit-gradient: linear-gradient(150deg, rgba(18, 28, 45, 0.85), rgba(5, 8, 16, 0.92));
-  --orbit-grid: rgba(139, 92, 255, 0.65);
-  --orbit-grid-secondary: rgba(139, 92, 255, 0.45);
-  --orbit-dots: rgba(215, 222, 255, 0.9);
-  font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    sans-serif;
-  font-weight: 400;
-  line-height: 1.6;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  scroll-behavior: smooth;
+@theme {
+  --color-bg: #101216;
+  --color-surface: #171b22;
+  --color-surface-2: #202630;
+  --color-fg: #f1f3f4;
+  --color-muted: #929aa5;
+  --color-lime: #c5f36b;
+  --color-cyan: #71d5e8;
+  --color-line: rgb(255 255 255 / 0.09);
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }
 
-[data-theme='light'] {
-  color-scheme: light;
-  --background: #f6f7ff;
-  --surface: #ffffff;
-  --foreground: #111728;
-  --primary: #4c5bff;
-  --accent: #8b5cff;
-  --page-gradient: radial-gradient(circle at 8% 5%, rgba(132, 148, 255, 0.18), transparent 34%),
-    radial-gradient(circle at 82% 18%, rgba(214, 180, 255, 0.2), transparent 42%),
-    linear-gradient(180deg, #f6f8ff 0%, #f1f4ff 55%, #f8f9ff 100%);
-  --noise-overlay: url('data:image/svg+xml,%3Csvg width="160" height="160" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cpath d="M0 0h320v320H0z"/%3E%3Cpath d="M159 0h2v320h-2zM0 159h320v2H0z" opacity=".06" fill="%2398A9FF"/%3E%3Ccircle fill="%23D4D9FF" opacity=".25" cx="30" cy="84" r="4"/%3E%3Ccircle fill="%23A9B9FF" opacity=".3" cx="280" cy="240" r="3"/%3E%3C/g%3E%3C/svg%3E');
-  --ambient-one: radial-gradient(circle at 30% 30%, #ccd6ff 0%, transparent 65%);
-  --ambient-two: radial-gradient(circle at 70% 70%, #edd9ff 0%, transparent 65%);
-  --orbit-base: #f1f3ff;
-  --orbit-gradient: linear-gradient(150deg, rgba(255, 255, 255, 0.75), rgba(215, 224, 255, 0.95));
-  --orbit-grid: rgba(105, 90, 255, 0.55);
-  --orbit-grid-secondary: rgba(105, 90, 255, 0.3);
-  --orbit-dots: rgba(101, 116, 194, 0.55);
+@layer base {
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body { @apply bg-bg font-sans text-fg antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  :focus-visible { outline: 2px solid var(--color-lime); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: rgb(197 243 107 / 0.3); }
 }
 
-html {
-  background-color: var(--background);
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--page-gradient);
-  color: var(--foreground);
-  transition: background 250ms ease, color 250ms ease;
+/* Dograh draws its own pill when the agent is configured as floating; Stella has its own button.
+   Only the visible button is hidden: the widget's audio element must stay in the DOM. */
+#dograh-widget-cta { display: none !important; }
+
+.grid-bg {
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 20%, black 20%, transparent 75%);
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: var(--noise-overlay);
-  background-size: 24rem;
-  opacity: 0.6;
-  pointer-events: none;
-  z-index: -3;
-  transition: opacity 250ms ease;
-}
-
-[data-theme='light'] body::before {
-  opacity: 0.45;
-}
-
-#root {
-  min-height: 100vh;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 200ms ease;
-}
-
-a:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 4px;
-  border-radius: 0.5rem;
-}
-
-button,
-input,
-textarea {
-  font: inherit;
+@media print {
+  body { background: #fff !important; color: #111 !important; }
+  .no-print { display: none !important; }
+  .print-page { color: #111 !important; padding: 0 !important; max-width: none !important; }
+  .print-page * { color: #111 !important; border-color: #ccc !important; background: transparent !important; }
+  a { text-decoration: none; }
 }

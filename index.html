@@ -4,15 +4,48 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kuldeep Singh | Forward Deployed Engineer · Voice AI · Full-Stack</title>
-    <meta name="description" content="Kuldeep Singh is a forward deployed engineer building voice AI agents, RAG assistants and full-stack systems with Node.js, TypeScript, Python, PostgreSQL and AWS. Available now, remote or Pune." />
+    <meta name="theme-color" content="#101216" />
+    <title>Kuldeep Singh | Forward Deployed Engineer</title>
+    <meta name="description" content="Kuldeep Singh (SwitchXD): Forward Deployed Engineer building voice AI and full-stack systems for healthcare, HR tech and sales automation." />
+    <link rel="canonical" href="https://switchxd.vercel.app/" />
     <meta property="og:title" content="Kuldeep Singh | Forward Deployed Engineer" />
-    <meta property="og:description" content="Voice AI, RAG and full-stack systems, from customer requirements to production." />
+    <meta property="og:description" content="Voice AI and full-stack systems, from problem discovery to production." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://switchxd.vercel.app/" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kuldeep Singh",
+        "alternateName": "SwitchXD",
+        "jobTitle": "Forward Deployed Engineer",
+        "url": "https://switchxd.vercel.app/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressCountry": "IN" },
+        "sameAs": ["https://github.com/Switch0XD", "https://www.linkedin.com/in/switchxd"],
+        "knowsAbout": ["Voice AI", "Full-stack development", "HL7 FHIR", "RAG", "Node.js", "TypeScript"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Dograh Widget -->
+    <script>
+      (function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s);
+        js.id = id;
+        js.src = 'https://voice.hirestella.ai/embed/dograh-widget.js?token=emb_1d4FOqxvVk4GFzCzhhHQLEhMF0YAk84vGvrFW8ozsyU&environment=production&apiEndpoint=https://az.hirestella.ai';
+        js.setAttribute('data-dograh-context', JSON.stringify({
+          page_url: window.location.href,
+          today: new Date().toISOString().slice(0, 10)
+        }));
+        js.async = true;
+        fjs.parentNode.insertBefore(js, fjs);
+      }(document, 'script', 'dograh-widget'));
+    </script>
   </body>
 </html>
